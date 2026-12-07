@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agentic AI Quiz</title>
+  <meta name="description" content="Test your knowledge of agentic AI concepts, patterns, and best practices.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-bg">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+  </div>
+
+  <main class="app">
+    <header class="hero">
+      <p class="eyebrow">Knowledge check</p>
+      <h1>Agentic <span class="accent">AI</span> Quiz</h1>
+      <p class="lede">How well do you understand the ideas behind AI agents? Test yourself on core concepts, architectures, and real-world design choices.</p>
+    </header>
+
+    <section class="card" id="quiz-card" aria-live="polite">
+      <div class="card-top">
+        <div class="progress-meta">
+          <span id="progress-label" class="progress-label">Question 1 of 10</span>
+          <span id="score-label" class="score-label">Score: 0</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </div>
+
+      <div id="quiz-screen">
+        <p class="category" id="question-category"></p>
+        <h2 class="question" id="question-text"></h2>
+        <div class="options" id="options" role="radiogroup" aria-label="Answer choices"></div>
+
+        <div class="feedback" id="feedback" aria-live="polite">
+          <p class="feedback-title" id="feedback-title"></p>
+          <p class="feedback-body" id="feedback-body"></p>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="next-btn" disabled>Next question</button>
+        </div>
+      </div>
+
+      <div id="result-screen" class="result hidden">
+        <p class="eyebrow">Quiz complete</p>
+        <div class="score-ring">
+          <svg viewBox="0 0 120 120" class="ring-svg" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" class="ring-track"></circle>
+            <circle cx="60" cy="60" r="52" class="ring-fill" id="ring-fill"></circle>
+          </svg>
+          <div class="score-ring-inner">
+            <span class="score-number" id="final-score">0</span>
+            <span class="score-total">/ <span id="final-total">10</span></span>
+          </div>
+        </div>
+        <h2 class="result-title" id="result-title"></h2>
+        <p class="result-message" id="result-message"></p>
+        <div class="result-breakdown" id="result-breakdown"></div>
+        <div class="actions actions-center">
+          <button class="btn btn-primary" id="restart-btn">Try again</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Built as a lightweight, self-contained quiz &mdash; no sign-in, no tracking.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
